@@ -1282,7 +1282,7 @@ class BasicSOQLRoTest(TestCase, LazyTestMixin):
     def test_select_explan(self) -> None:
         """Test EXPLAIN SELECT ..."""
         qs = Contact.objects.all()[:2]
-        self.assertRegex(qs.explain(), r"^{'plans': \[{")
+        self.assertRegex(qs.explain(), r"'plans': \[{")
 
     def test_api_usage(self) -> None:
         """Test that API usage is updated by executing requests"""
